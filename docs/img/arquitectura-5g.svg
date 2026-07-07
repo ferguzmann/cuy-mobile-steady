@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Helvetica, Arial, sans-serif">
+  <!-- Arquitectura 5G Core simplificada al alcance del proyecto Cuy Mobile -->
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <!-- Bus SBI (plano de control) -->
+  <line x1="70" y1="150" x2="890" y2="150" stroke="#E20074" stroke-width="3"/>
+  <text x="76" y="141" font-size="13" font-weight="bold" fill="#E20074">SBI</text>
+  <text x="700" y="174" text-anchor="middle" font-size="13" fill="#888">las funciones se registran y se descubren vía NRF</text>
+
+  <!-- Stubs de las NFs al bus -->
+  <line x1="140" y1="104" x2="140" y2="150" stroke="#E20074" stroke-width="2"/>
+  <line x1="290" y1="104" x2="290" y2="150" stroke="#E20074" stroke-width="2"/>
+  <line x1="440" y1="104" x2="440" y2="150" stroke="#E20074" stroke-width="2"/>
+  <line x1="590" y1="104" x2="590" y2="150" stroke="#E20074" stroke-width="2"/>
+  <line x1="765" y1="104" x2="765" y2="150" stroke="#E20074" stroke-width="2"/>
+  <line x1="310" y1="150" x2="310" y2="200" stroke="#E20074" stroke-width="2"/>
+  <line x1="550" y1="150" x2="550" y2="200" stroke="#E20074" stroke-width="2"/>
+
+  <!-- Fila superior: NFs de control -->
+  <g stroke="#333333" stroke-width="1.5" fill="#ffffff">
+    <rect x="80"  y="60" width="120" height="44" rx="8"/>
+    <rect x="230" y="60" width="120" height="44" rx="8"/>
+    <rect x="380" y="60" width="120" height="44" rx="8"/>
+    <rect x="530" y="60" width="120" height="44" rx="8"/>
+    <rect x="700" y="60" width="130" height="44" rx="8" fill="#fdeaf4" stroke="#E20074" stroke-width="2.5"/>
+  </g>
+  <g font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">
+    <text x="140" y="87">NSSF</text>
+    <text x="290" y="87">AUSF</text>
+    <text x="440" y="87">UDM</text>
+    <text x="590" y="87">PCF</text>
+    <text x="765" y="87" fill="#E20074">NRF</text>
+  </g>
+
+  <!-- N12: AMF depende de AUSF (autenticación) -->
+  <path d="M 270 200 C 245 165, 250 125, 282 106" fill="none" stroke="#E20074" stroke-width="2.5"/>
+  <text x="214" y="185" font-size="14" font-weight="bold" fill="#E20074">N12</text>
+
+  <!-- Fila media: AMF y SMF -->
+  <g stroke="#333333" stroke-width="1.5" fill="#ffffff">
+    <rect x="250" y="200" width="120" height="48" rx="8"/>
+    <rect x="490" y="200" width="120" height="48" rx="8"/>
+  </g>
+  <g font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">
+    <text x="310" y="229">AMF</text>
+    <text x="550" y="229">SMF</text>
+  </g>
+
+  <!-- N11: AMF - SMF -->
+  <line x1="370" y1="224" x2="490" y2="224" stroke="#E20074" stroke-width="2.5"/>
+  <text x="430" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#E20074">N11</text>
+
+  <!-- N4: SMF controla al UPF -->
+  <line x1="550" y1="248" x2="550" y2="380" stroke="#E20074" stroke-width="2.5"/>
+  <text x="562" y="318" font-size="14" font-weight="bold" fill="#E20074">N4</text>
+
+  <!-- N2: gNB - AMF -->
+  <line x1="310" y1="248" x2="310" y2="380" stroke="#999999" stroke-width="2"/>
+  <text x="296" y="318" text-anchor="end" font-size="14" fill="#777">N2</text>
+
+  <!-- N1: Device - AMF -->
+  <line x1="140" y1="380" x2="272" y2="248" stroke="#999999" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="176" y="308" font-size="14" fill="#777">N1</text>
+
+  <!-- Fila inferior: plano de usuario -->
+  <g stroke="#333333" stroke-width="1.5" fill="#ffffff">
+    <rect x="75"  y="380" width="110" height="48" rx="8"/>
+    <rect x="250" y="380" width="120" height="48" rx="8"/>
+    <rect x="490" y="380" width="120" height="48" rx="8"/>
+  </g>
+  <ellipse cx="790" cy="404" rx="98" ry="32" fill="#f4f4f4" stroke="#333333" stroke-width="1.5"/>
+  <g font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">
+    <text x="130" y="409">Celular</text>
+    <text x="310" y="409">gNB</text>
+    <text x="550" y="409">UPF</text>
+  </g>
+  <text x="790" y="399" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">Internet /</text>
+  <text x="790" y="417" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">Data Network</text>
+  <text x="310" y="443" text-anchor="middle" font-size="12" fill="#888">(antena / radio)</text>
+  <text x="550" y="443" text-anchor="middle" font-size="12" fill="#888">(plano de usuario)</text>
+
+  <!-- Enlaces del plano de usuario -->
+  <line x1="185" y1="404" x2="250" y2="404" stroke="#999999" stroke-width="2"/>
+  <text x="217" y="396" text-anchor="middle" font-size="14" fill="#777">Uu</text>
+  <line x1="370" y1="404" x2="490" y2="404" stroke="#999999" stroke-width="2"/>
+  <text x="430" y="396" text-anchor="middle" font-size="14" fill="#777">N3</text>
+  <line x1="610" y1="404" x2="692" y2="404" stroke="#999999" stroke-width="2"/>
+  <text x="650" y="396" text-anchor="middle" font-size="14" fill="#777">N6</text>
+
+  <!-- Leyenda -->
+  <line x1="80" y1="496" x2="130" y2="496" stroke="#E20074" stroke-width="3"/>
+  <text x="140" y="501" font-size="13" fill="#666">dependencias modeladas en el grafo (N11, N4, N12 y registro en NRF)</text>
+  <line x1="80" y1="520" x2="130" y2="520" stroke="#999999" stroke-width="2"/>
+  <text x="140" y="525" font-size="13" fill="#666">acceso y plano de usuario (contexto)</text>
+</svg>

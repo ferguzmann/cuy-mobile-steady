@@ -1,0 +1,157 @@
+# MongoDB (replica set de 3 nodos), Cassandra (anillo de 3 nodos) y Redis.
+# El anillo de Cassandra arranca de forma secuencial: tarda varios minutos.
+
+services:
+
+  mongo1:
+    image: mongo:7
+    container_name: cuy5gc-mongo1
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo1-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongo2:
+    image: mongo:7
+    container_name: cuy5gc-mongo2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo2-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongo3:
+    image: mongo:7
+    container_name: cuy5gc-mongo3
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo3-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Contenedor de un solo uso: inicializa el replica set rs0.
+  mongo-init:
+    image: mongo:7
+    container_name: cuy5gc-mongo-init
+    depends_on:
+      mongo1:
+        condition: service_healthy
+      mongo2:
+        condition: service_healthy
+      mongo3:
+        condition: service_healthy
+    restart: "no"
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        echo "Inicializando replica set rs0...";
+        mongosh --host mongo1 --quiet --eval '
+          try {
+            rs.status();
+            print("Replica set ya inicializado.");
+          } catch (e) {
+            rs.initiate({
+              _id: "rs0",
+              members: [
+                { _id: 0, host: "mongo1:27017", priority: 2 },
+                { _id: 1, host: "mongo2:27017", priority: 1 },
+                { _id: 2, host: "mongo3:27017", priority: 1 }
+              ]
+            });
+            print("Replica set rs0 inicializado.");
+          }
+        '
+
+  cassandra1:
+    image: cassandra:4.1
+    container_name: cuy5gc-cassandra1
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=cuy5gc
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_RACK=rack1
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+    volumes:
+      - cassandra1-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces' || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+
+  cassandra2:
+    image: cassandra:4.1
+    container_name: cuy5gc-cassandra2
+    depends_on:
+      cassandra1:
+        condition: service_healthy
+    environment:
+      - CASSANDRA_CLUSTER_NAME=cuy5gc
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_RACK=rack1
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+    volumes:
+      - cassandra2-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces' || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+
+  cassandra3:
+    image: cassandra:4.1
+    container_name: cuy5gc-cassandra3
+    depends_on:
+      cassandra2:
+        condition: service_healthy
+    environment:
+      - CASSANDRA_CLUSTER_NAME=cuy5gc
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_RACK=rack1
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+    volumes:
+      - cassandra3-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces' || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+
+  redis:
+    image: redis:7
+    container_name: cuy5gc-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  mongo1-data:
+  mongo2-data:
+  mongo3-data:
+  cassandra1-data:
+  cassandra2-data:
+  cassandra3-data:
+  redis-data:

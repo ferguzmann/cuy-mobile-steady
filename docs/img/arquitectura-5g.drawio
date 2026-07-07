@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cuy5g-arch" name="Arquitectura 5GC">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bus" value="SBI" style="endArrow=none;strokeColor=#E20074;strokeWidth=3;fontColor=#E20074;fontStyle=1;verticalAlign=bottom;align=left;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" y="150" as="sourcePoint" />
+            <mxPoint x="890" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="busnote" value="las funciones se registran y se descubren vía NRF" style="text;html=1;fontSize=12;fontColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="560" y="158" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="nssf" value="NSSF" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="80" y="60" width="120" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ausf" value="AUSF" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="230" y="60" width="120" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="udm" value="UDM" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="380" y="60" width="120" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="pcf" value="PCF" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="530" y="60" width="120" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="nrf" value="NRF" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#E20074;strokeWidth=2.5;fillColor=#fdeaf4;fontColor=#E20074;" vertex="1" parent="1">
+          <mxGeometry x="700" y="60" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="amf" value="AMF" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="250" y="200" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="smf" value="SMF" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="490" y="200" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dev" value="Celular" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="75" y="380" width="110" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="gnb" value="gNB&#10;(antena / radio)" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="250" y="380" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="upf" value="UPF&#10;(plano de usuario)" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="490" y="380" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dn" value="Internet / Data Network" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;strokeColor=#333333;fillColor=#f4f4f4;" vertex="1" parent="1">
+          <mxGeometry x="690" y="372" width="200" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="nssf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="s2" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="ausf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="s3" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="udm">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="440" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="s4" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="pcf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="590" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="s5" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="nrf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="765" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="s6" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="amf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="310" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="s7" style="endArrow=none;strokeColor=#E20074;strokeWidth=2;" edge="1" parent="1" source="smf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="550" y="150" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="n11" value="N11" style="endArrow=none;strokeColor=#E20074;strokeWidth=2.5;fontColor=#E20074;fontStyle=1;" edge="1" parent="1" source="amf" target="smf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="N12" style="endArrow=none;strokeColor=#E20074;strokeWidth=2.5;fontColor=#E20074;fontStyle=1;curved=1;" edge="1" parent="1" source="amf" target="ausf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="248" y="150" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n4" value="N4" style="endArrow=none;strokeColor=#E20074;strokeWidth=2.5;fontColor=#E20074;fontStyle=1;" edge="1" parent="1" source="smf" target="upf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="N2" style="endArrow=none;strokeColor=#999999;strokeWidth=2;fontColor=#777777;" edge="1" parent="1" source="gnb" target="amf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="N1" style="endArrow=none;strokeColor=#999999;strokeWidth=2;dashed=1;fontColor=#777777;" edge="1" parent="1" source="dev" target="amf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uu" value="Uu" style="endArrow=none;strokeColor=#999999;strokeWidth=2;fontColor=#777777;" edge="1" parent="1" source="dev" target="gnb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="N3" style="endArrow=none;strokeColor=#999999;strokeWidth=2;fontColor=#777777;" edge="1" parent="1" source="gnb" target="upf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="N6" style="endArrow=none;strokeColor=#999999;strokeWidth=2;fontColor=#777777;" edge="1" parent="1" source="upf" target="dn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="&#9644; dependencias modeladas en el grafo (N11, N4, N12 y registro en NRF)" style="text;html=1;fontSize=12;fontColor=#E20074;" vertex="1" parent="1">
+          <mxGeometry x="80" y="480" width="480" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="&#9644; acceso y plano de usuario (contexto)" style="text;html=1;fontSize=12;fontColor=#777777;" vertex="1" parent="1">
+          <mxGeometry x="80" y="504" width="480" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,11 @@
+# Dependencias del proyecto Cuy Mobile 5GC (1INF17 - PUCP).
+# Instalar dentro de un entorno virtual:
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+flask>=3.0,<4.0
+flask-smorest>=0.44,<0.45
+marshmallow>=3.21,<4.0
+pymongo>=4.7,<5.0
+redis>=5.0,<6.0
+cassandra-driver>=3.29,<4.0
+python-dotenv>=1.0,<2.0
